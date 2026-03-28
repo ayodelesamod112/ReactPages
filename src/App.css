@@ -1,0 +1,81 @@
+
+ body {
+  font-family: Arial;
+  background-color: rgb(16, 16, 240);
+  box-sizing: border-box;
+}
+
+.container {
+  max-width: 600px;
+  margin: auto;
+  
+  
+
+  
+}
+
+h1 {
+  text-align: center;
+  text-decoration: underline;
+  color: white;
+}
+
+.top {
+  display: flex;
+  gap: 80px;
+  margin-bottom: 70px;
+  
+}
+
+input {
+  flex: 1;
+  padding: 10px;
+  border-radius: 20px;
+  border: none;
+   background-color: whitesmoke;
+   color: blue;
+}
+
+button {
+  padding: 10px;
+  cursor: pointer;
+  background-color: #4b4848;
+  border-radius: 10px;
+  border: none;
+  background-color: whitesmoke;
+  color: rgb(61, 61, 243);
+}
+
+select {
+  padding: 10px;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.task {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: whitesmoke;
+  padding: 10px;
+  border-radius: 8px;
+  color: blue;
+}
+
+.task-info {
+  flex: 1;
+  margin-left: 10px;
+}
+
+.done {
+  text-decoration: line-through;
+  color: blue;
+}
+
+.actions button {
+  margin-left: 5px;
+}
