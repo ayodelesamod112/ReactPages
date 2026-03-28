@@ -1,5 +1,6 @@
 
 import { useState } from "react";
+import { useContext } from "react";
 import { FaTrash,FaEdit } from "react-icons/fa";
 
 import "./App.css";
@@ -8,11 +9,10 @@ export default function App() {
   const [tasks, setTasks] = useState([]);
   const [input, setInput] = useState("");
   const [filter, setFilter] = useState("all");
+  const [theme, setTheme]  = useState ("brown")
 
-  // Add Task
+  //    TO Add A  Task
   const addTask = () => {
-    if (input.trim() === "") return;
-
     const newTask = {
       id: Date.now(),
       text: input,
@@ -25,9 +25,15 @@ export default function App() {
   };
 
   // Delete Task
-  const deleteTask = (id) => {
-    setTasks(tasks.filter((task) => task.id !== id));
-  };
+   const deleteTask = (id) => {
+     setTasks(tasks.filter((task) => task.id !== id));
+   };
+// const DeleteTask =(indexToDelete) => {
+//   const newTasks = tasks.filter((task, index) => index !==indexToDelete
+// );
+// setTasks (newTasks)
+// }
+
 
   // Toggle Complete
   const toggleTask = (id) => {
@@ -58,6 +64,9 @@ export default function App() {
     if (filter === "active") return !task.completed;
     return true;
   });
+  const toggleTheme = () => {
+    setTheme (theme ==="brown" ? "black" : "brown")
+  }
 
   return (
     <>
@@ -83,6 +92,7 @@ export default function App() {
       </div>
 
       <div className="list">
+        <ul>
         {filteredTasks.map((task) => (
           <div key={task.id} className="task">
             <input
@@ -91,19 +101,24 @@ export default function App() {
               onChange={() => toggleTask(task.id)}
             />
 
-            <div className="task-info">
+            <div style={{ color:"blue"}}>
               <p className={task.completed ? "done" : ""}>
                 {task.text}
               </p>
-              {/* <small>{task.date}</small> */}
+              { <small>{task.date}</small> }
             </div>
-
+            <div className= {'container $ {theme}'} >
+ <button onClick={toggleTheme}>{theme === "brown" ?   "brown" : "black"}</button>
+            </div>
+  
             <div className="actions">
+             
               <button onClick={() => editTask(task.id)}><FaEdit/></button>
               <button onClick={() => deleteTask(task.id)}><FaTrash/></button>
             </div>
           </div>
         ))}
+        </ul>
       </div>
       </div>
     

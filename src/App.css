@@ -1,24 +1,31 @@
 
  body {
   font-family: Arial;
-  background-color: rgb(16, 16, 240);
+  background-color: rgb(157, 157, 212);
   box-sizing: border-box;
 }
 
 .container {
-  max-width: 600px;
-  margin: auto;
-  
-  
-
-  
+  max-width: 700px;
+  margin: auto; 
 }
 
 h1 {
   text-align: center;
-  text-decoration: underline;
+  text-decoration: overline;
   color: white;
 }
+.container .light{
+background: #8778d8;
+color: #0000;
+}
+
+.container.dark {
+  background: #121212;
+color: #ffff;
+}
+  
+
 
 .top {
   display: flex;
@@ -64,6 +71,8 @@ select {
   padding: 10px;
   border-radius: 8px;
   color: blue;
+  margin: 20px;
+
 }
 
 .task-info {
